@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infografía: Dominio de Vistas en Oracle SQL</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Fira+Code:wght@400;500&display=swap');
+        
+        :root {
+            --oracle-red: #f00000;
+            --dark-navy: #001529;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+
+        .code-block {
+            font-family: 'Fira Code', monospace;
+            background-color: #1e1e1e;
+            color: #dcdcdc;
+        }
+
+        .oracle-gradient {
+            background: linear-gradient(135deg, var(--dark-navy) 0%, var(--oracle-red) 100%);
+        }
+
+        .exercise-card:hover {
+            transform: translateY(-4px);
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <div class="max-w-6xl mx-auto">
+        <!-- Header -->
+        <header class="oracle-gradient rounded-3xl p-8 mb-10 text-white shadow-2xl relative overflow-hidden">
+            <div class="relative z-10">
+                <div class="flex items-center gap-3 mb-2">
+                    <span class="bg-white/20 px-3 py-1 rounded-full text-xs font-bold tracking-widest uppercase">Laboratorio N°11</span>
+                </div>
+                <h1 class="text-4xl md:text-5xl font-extrabold mb-4">Arquitectura de Vistas en Oracle</h1>
+                <p class="text-lg opacity-90 max-w-2xl">Dominio de objetos virtuales para la abstracción de modelos conceptuales y optimización de consultas complejas.</p>
+            </div>
+            <i class="fas fa-database absolute -right-10 -bottom-10 text-white/10 text-9xl"></i>
+        </header>
+
+        <!-- Conceptos Clave -->
+        <section class="mb-12">
+            <h2 class="text-2xl font-bold text-slate-800 mb-6 flex items-center gap-2">
+                <i class="fas fa-microchip text-red-600"></i> Conceptos de Ingeniería
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                    <div class="w-12 h-12 bg-red-100 text-red-600 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fas fa-eye text-xl"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">¿Qué es una Vista?</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">Es una <strong>tabla virtual</strong> cuya definición se almacena en el diccionario de datos. No ocupa espacio de almacenamiento físico (salvo la definición) y actúa como una "ventana" a los datos reales.</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                    <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fas fa-shield-halved text-xl"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">Abstracción y Seguridad</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">Permiten restringir el acceso a columnas sensibles ocultándolas de los usuarios finales y simplifican la complejidad de los <strong>Joins</strong> recurrentes.</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                    <div class="w-12 h-12 bg-green-100 text-green-600 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fas fa-bolt text-xl"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">Sintaxis Oracle</h3>
+                    <p class="text-slate-600 text-sm mb-3 italic">"Create or Replace"</p>
+                    <div class="code-block p-3 rounded-lg text-xs">
+                        CREATE OR REPLACE VIEW vista_name AS<br>
+                        SELECT columnas FROM tablas;
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección de Ejercicios -->
+        <section>
+            <h2 class="text-2xl font-bold text-slate-800 mb-6 flex items-center gap-2">
+                <i class="fas fa-code text-red-600"></i> Resolución de Construcción (5.1 - 5.7)
+            </h2>
+            
+            <div class="space-y-6">
+                <!-- Ejercicio 5.1 & 5.2 -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 exercise-card">
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="bg-slate-100 text-slate-600 text-xs font-bold px-2 py-1 rounded">EJERCICIO 5.1</span>
+                            <i class="fas fa-stethoscope text-slate-300"></i>
+                        </div>
+                        <h4 class="font-bold text-slate-800 mb-2">Vista Médicos y Especialidades</h4>
+                        <p class="text-slate-500 text-sm mb-4">Unifica los datos maestros del médico con su catálogo de especialidades mediante Joins.</p>
+                        <div class="code-block p-4 rounded-xl text-sm overflow-x-auto">
+<pre>CREATE OR REPLACE VIEW v_medicos_especialidad AS
+SELECT m.nombresM, m.paternoM, e.nombreEsp
+FROM tMedico m
+JOIN tEspecialidadDelMedico em ON m.codM = em.codM
+JOIN tEspecialidad e ON em.codEsp = e.codEsp;</pre>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 exercise-card">
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="bg-slate-100 text-slate-600 text-xs font-bold px-2 py-1 rounded">EJERCICIO 5.2</span>
+                            <i class="fas fa-chart-pie text-slate-300"></i>
+                        </div>
+                        <h4 class="font-bold text-slate-800 mb-2">Conteo Analítico</h4>
+                        <p class="text-slate-500 text-sm mb-4">Uso de funciones de agregación sobre la vista creada anteriormente.</p>
+                        <div class="code-block p-4 rounded-xl text-sm overflow-x-auto">
+<pre>SELECT nombresM, paternoM, 
+       COUNT(*) as total_especialidades
+FROM v_medicos_especialidad
+GROUP BY nombresM, paternoM;</pre>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ejercicio 5.3 -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 exercise-card">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="bg-slate-100 text-slate-600 text-xs font-bold px-2 py-1 rounded">EJERCICIO 5.3</span>
+                        <i class="fas fa-filter text-slate-300"></i>
+                    </div>
+                    <h4 class="font-bold text-slate-800 mb-2">Filtro de Médicos Senior (Multi-especialidad)</h4>
+                    <p class="text-slate-500 text-sm mb-4">Aplicación de la cláusula <strong>HAVING</strong> para filtrar grupos resultantes de la vista.</p>
+                    <div class="code-block p-4 rounded-xl text-sm overflow-x-auto">
+<pre>SELECT nombresM, paternoM, COUNT(*) as cantidad
+FROM v_medicos_especialidad
+GROUP BY nombresM, paternoM
+HAVING COUNT(*) >= 2;</pre>
+                    </div>
+                </div>
+
+                <!-- Ejercicio 5.4 & 5.5 -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 border-l-4 border-l-red-500">
+                        <span class="text-xs font-bold text-red-600">5.4 ENFERMEDADES SIN DETECTAR</span>
+                        <div class="code-block p-4 mt-2 rounded-xl text-xs">
+<pre>CREATE OR REPLACE VIEW v_enf_huerfanas AS
+SELECT nombreE, descricionE 
+FROM tEnfermedad
+WHERE code NOT IN (
+    SELECT codE FROM tEnfermedadEnElDiagnostico
+);</pre>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 border-l-4 border-l-blue-500">
+                        <span class="text-xs font-bold text-blue-600">5.5 ESPECIALIDADES SIN STAFF</span>
+                        <div class="code-block p-4 mt-2 rounded-xl text-xs">
+<pre>CREATE OR REPLACE VIEW v_esp_vacias AS
+SELECT nombreEsp 
+FROM tEspecialidad
+WHERE codEsp NOT IN (
+    SELECT codEsp FROM tEspecialidadDelMedico
+);</pre>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ejercicio 5.6 & 5.7 -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-slate-800 p-6 rounded-2xl text-white">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="text-red-400 font-bold">5.6</span>
+                            <h4 class="font-bold">Métricas de Especialidades</h4>
+                        </div>
+                        <div class="code-block bg-slate-900 p-3 rounded-lg text-sm mb-2">
+                            SELECT COUNT(*) FROM v_esp_vacias;
+                        </div>
+                        <p class="text-xs text-slate-400">Consulta directa sobre la vista de excepción creada en 5.5.</p>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 exercise-card">
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="bg-slate-100 text-slate-600 text-xs font-bold px-2 py-1 rounded">EJERCICIO 5.7</span>
+                            <i class="fas fa-user-clock text-slate-300"></i>
+                        </div>
+                        <h4 class="font-bold text-slate-800 mb-2">Pacientes sin Enfermedad Registrada</h4>
+                        <div class="code-block p-4 rounded-xl text-xs overflow-x-auto">
+<pre>CREATE OR REPLACE VIEW v_pacientes_sin_enf AS
+SELECT p.nombresP, p.paternoP, d.codD, d.descripcionD
+FROM tPaciente p
+JOIN tDiagnostico d ON p.codP = d.codP
+WHERE d.codD NOT IN (
+    SELECT codD FROM tEnfermedadEnElDiagnostico
+);</pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer Footer -->
+        <footer class="mt-12 pt-8 border-t border-slate-200 text-center">
+            <p class="text-slate-400 text-sm">Infografía Técnica Elaborada para el Taller de Modelado de BD • 2024</p>
+        </footer>
+    </div>
+
+</body>
+</html>x
